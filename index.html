@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecOps Academy — Practical Cybersecurity Course</title>
+  <meta name="description" content="Hands-on cybersecurity course covering network defense, Linux security, web vulnerabilities, and SOC labs. Choose your study stream and enroll.">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <meta property="og:title" content="SecOps Academy — Practical Cybersecurity Course">
+  <meta property="og:description" content="Practical labs, mentor feedback, and flexible streams for beginners and IT students.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://username.github.io/lab09/">
+  <meta property="og:image" content="https://username.github.io/lab09/hero-sec.webp">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f3f4f6;
+      --text: #111827;
+      --muted: #374151;
+      --accent: #0f4c81;
+      --accent-text: #ffffff;
+      --border: #d1d5db;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --text: #f9fafb;
+        --muted: #cbd5e1;
+        --accent: #38bdf8;
+        --accent-text: #0b1120;
+        --border: #1f2937;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid var(--border); padding: 16px 0; }
+    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .nav-list { display: flex; gap: 20px; list-style: none; flex-wrap: wrap; }
+    .nav-list a { color: var(--text); text-decoration: none; font-weight: 500; padding: 8px 4px; display: inline-block; }
+
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; padding: 56px 0; }
+    h1 { font-size: clamp(1.85rem, 3.8vw, 2.75rem); line-height: 1.2; }
+    h2 { font-size: 1.6rem; margin-bottom: 18px; }
+    h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .lead { max-width: 65ch; color: var(--muted); margin: 16px 0 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent); color: var(--accent-text);
+      padding: 12px 24px; border-radius: 6px; text-decoration: none;
+      font-weight: 600; border: none; cursor: pointer; min-height: 44px;
+    }
+    .hero-img { width: 100%; height: 260px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+    .card p { max-width: 65ch; color: var(--muted); }
+    .card img { width: 100%; height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: 12px; }
+
+    form { max-width: 540px; display: flex; flex-direction: column; gap: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      min-height: 44px; font-family: inherit;
+    }
+    .hp { display: none; }
+    .consent { font-size: 0.875rem; color: var(--muted); max-width: 65ch; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Primary navigation">
+        <a href="#" class="brand">SecOps Academy</a>
+        <ul class="nav-list">
+          <li><a href="#syllabus">Syllabus</a></li>
+          <li><a href="#streams">Streams</a></li>
+          <li><a href="#enroll">Registration</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top: none;">
+      <div>
+        <h1>Practical Cybersecurity Course: From Basics to SOC Labs</h1>
+        <p class="lead">Learn network defense, Linux hardening, web application security, and incident response through guided lab environments and structured cohorts.</p>
+        <a href="#enroll" class="btn">Choose a Stream &amp; Enroll</a>
+      </div>
+      <img src="hero-sec.webp" alt="Security analyst monitoring network alerts on a workstation" class="hero-img" width="600" height="260">
+    </section>
+
+    <section id="syllabus">
+      <h2>Course Modules</h2>
+      <div class="grid-2">
+        <article class="card">
+          <img src="mod1.webp" alt="Terminal window showing Linux network packet inspection" width="500" height="150">
+          <h3>Module 1: Networking &amp; Linux Security</h3>
+          <p>Analyze TCP/IP traffic, configure firewall rules, manage permissions, and audit system logs in virtual labs.</p>
+        </article>
+        <article class="card">
+          <img src="mod2.webp" alt="Web security testing environment analyzing HTTP requests" width="500" height="150">
+          <h3>Module 2: Web Vulnerabilities &amp; Defense</h3>
+          <p>Understand common web flaws, authentication weaknesses, and practical remediation techniques.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="streams">
+      <h2>Available Study Streams</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Evening Stream</h3>
+          <p>Weekdays, 19:00–21:00. Ideal for students and full-time workers who want live mentor sessions.</p>
+        </article>
+        <article class="card">
+          <h3>Weekend Intensive</h3>
+          <p>Saturday and Sunday labs with weekly code and configuration reviews.</p>
+        </article>
+        <article class="card">
+          <h3>Self-Paced Track</h3>
+          <p>Flexible schedule with full access to lab tasks and recorded walkthroughs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="enroll">
+      <h2>Course Registration</h2>
+      <form action="https://formspree.io/f/your_form_id" method="POST">
+        <div>
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" name="name" required>
+        </div>
+        <div>
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+          <label for="stream">Select Study Stream</label>
+          <select id="stream" name="stream" required>
+            <option value="">-- Choose a stream --</option>
+            <option value="Evening Stream">Evening Stream (19:00–21:00)</option>
+            <option value="Weekend Intensive">Weekend Intensive (Sat–Sun)</option>
+            <option value="Self-Paced Track">Self-Paced Track</option>
+          </select>
+        </div>
+        <div>
+          <label for="goal">Background / Learning Goal</label>
+          <textarea id="goal" name="goal" rows="3"></textarea>
+        </div>
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
+        <p class="consent">
+          We collect your name, email, selected stream, and optional note solely to register you for the course and send onboarding details, in accordance with the Law of the Republic of Kazakhstan "On Personal Data and Their Protection".
+        </p>
+        <button type="submit" class="btn">Submit Registration</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 SecOps Academy · ICT6001 Lab 09</p>
+    </div>
+  </footer>
+</body>
+</html>
